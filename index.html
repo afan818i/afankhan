@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Worldpulse: What the World Is Talking About Today</title>
+<meta name="description" content="Worldpulse is a daily front page of what is trending worldwide: world news, business, tech and AI, science, sports, film and gaming, with every brief linked to its source.">
+<meta property="og:title" content="Worldpulse: What the World Is Talking About Today">
+<meta property="og:description" content="A daily snapshot of the stories people around the world are reading, watching and searching.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23990f3d'/%3E%3Ctext x='16' y='23' font-size='20' font-family='Arial' font-weight='700' fill='%23ffe3dc' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE a weekly world front page: brisk, factual, lively, every item sourced
+   IDEA a newspaper front page crossed with a graphics desk: lead story, briefs, one hard chart, figures of the week
+   PICTURE the lead scene, Shenzhou-24 closing on Tiangong above Earth's limb, plus the social-video bar chart
+   COLOUR pale pink ground #ffe3dc, ink #1a1817, teal #0d7680, claret #990f3d; night #1c1512
+   TYPE Libre Franklin 800 display + Libre Franklin text
+   LAYOUT laptop: masthead, lead (2 cols) beside "trending now" column, filter bar, story grid, chart | figures, calendar; phone: one column */
+:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--ink:light-dark(#1a1817,#f5ece8);--mut:light-dark(#5d4f4b,#c2b1ab);--line:light-dark(#e9c6bc,#3a2c27);--card:light-dark(#fff1ec,#251c18);--teal:light-dark(#0d7680,#4fb6c0);--claret:light-dark(#990f3d,#ef6b92);--bar:light-dark(#e2b9ae,#4a3832)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.mast{border-bottom:3px solid var(--ink);padding-top:22px;padding-bottom:14px}
+.mast .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:flex-end;justify-content:space-between}
+.logo{font-weight:800;font-size:clamp(34px,5vw,52px);line-height:1;letter-spacing:-.03em;margin:0}
+.logo span{color:var(--claret)}
+.edition{margin:0;color:var(--mut);font-size:15px;text-align:right}
+.edition b{color:var(--ink)}
+.front{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:32px;padding-top:28px}
+.lead .fig{position:relative;aspect-ratio:16/8;min-height:220px;border-radius:4px;overflow:hidden;background:#0c1a24}
+.lead .fig svg{position:absolute;inset:0;width:100%;height:100%}
+.kicker{font-size:14px;font-weight:700;color:var(--claret);margin:16px 0 6px}
+h1{font-size:clamp(30px,4vw,46px);line-height:1.05;letter-spacing:-.02em;font-weight:800;margin:0 0 12px;text-wrap:balance}
+h2{font-size:clamp(24px,2.6vw,30px);line-height:1.1;letter-spacing:-.015em;margin:0 0 8px;font-weight:800;text-wrap:balance}
+h3{font-size:19px;line-height:1.2;margin:0 0 8px;font-weight:700;text-wrap:balance}
+.lead p.dek{font-size:18px;margin:0 0 10px;max-width:62ch}
+.src{font-size:14px;color:var(--mut)}
+.src a{color:var(--teal);font-weight:600}
+.side{border-left:1px solid var(--line);padding-left:28px}
+.side h2{font-size:22px;border-bottom:1px solid var(--ink);padding-bottom:8px}
+.hot{list-style:none;margin:0;padding:0}
+.hot li{border-bottom:1px solid var(--line)}
+.hot button{all:unset;cursor:pointer;display:block;padding:13px 0;width:100%}
+.hot button:focus-visible{outline:3px solid var(--teal)}
+.hot b{display:block;font-size:17px;line-height:1.25}
+.hot span{font-size:14px;color:var(--mut)}
+.hot button:hover b{text-decoration:underline}
+.note{font-size:13px;color:var(--mut);margin:14px 0 0}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-block:1px solid var(--line);padding-block:10px}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-size:15px;font-weight:600;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.find{display:flex;gap:8px;align-items:center}
+#q{height:44px;width:min(260px,70vw);border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);border-radius:8px;padding:0 12px;background:var(--card);font-size:16px}
+.count{font-size:14px;color:var(--mut);margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:0 28px}
+.card{border-top:1px solid var(--ink);padding:14px 0 22px;display:flex;flex-direction:column}
+.card p{margin:0 0 10px}
+.card .src{margin-top:auto}
+.tag{font-size:14px;font-weight:700;margin:0 0 6px}
+.t-world,.t-biz{color:var(--claret)}
+.t-tech,.t-game{color:var(--teal)}
+.t-sci{color:var(--teal)}
+.t-sport,.t-ent{color:var(--claret)}
+.tag time{color:var(--mut);font-weight:500}
+.empty{padding:28px 0;color:var(--mut)}
+.flash{animation:fl 1.6s ease}
+@keyframes fl{0%{background:color-mix(in srgb,var(--teal) 18%,transparent)}100%{background:transparent}}
+.duo{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;border-top:3px solid var(--ink)}
+.rows{margin-top:16px}
+.r{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 4.2em;gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
+.r .lab{line-height:1.25}
+.r .trk{height:22px}
+.r .fill{height:100%;background:var(--bar);border-radius:0 3px 3px 0}
+.r.top .fill{background:var(--teal)}
+.r .v{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;margin-top:16px}
+.fg{border-top:1px solid var(--ink);padding:12px 0 16px}
+.fg b{display:block;font-size:clamp(30px,3.4vw,40px);font-weight:800;line-height:1;letter-spacing:-.02em;color:var(--claret);white-space:nowrap}
+.fg span{display:block;font-size:15px;margin-top:6px;line-height:1.35}
+.cal{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:0 24px}
+.cal li{border-top:1px solid var(--ink);padding:12px 0 16px}
+.cal time{display:block;font-size:26px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.cal span{font-size:15px}
+footer{border-top:3px solid var(--ink);font-size:14px;color:var(--mut)}
+footer p{margin:0 0 8px;max-width:80ch}
+@media(max-width:900px){.front,.duo{grid-template-columns:minmax(0,1fr)}.side{border-left:0;padding-left:0}}
+@media(max-width:600px){.edition{text-align:left}.r{grid-template-columns:minmax(0,1fr) 4.2em}.r .trk{grid-column:1/-1;grid-row:2;height:14px}.figs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.bar{position:static}}
+.site{display:flex;flex-wrap:wrap;gap:4px 22px;padding-top:10px;padding-bottom:0}
+.site a{font-size:15px;font-weight:600;text-decoration:none;padding:8px 0;color:var(--mut)}
+.site a:hover,.site a[aria-current]{color:var(--ink);text-decoration:underline}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 20px;margin-bottom:12px}
+footer nav a{font-weight:600;color:var(--ink)}
+@media(prefers-reduced-motion:reduce){.flash{animation:none}}
+</style>
+</head>
+<body>
+<header class="band mast">
+  <div class="wrap">
+    <p class="logo">World<span>pulse</span></p>
+    <p class="edition"><b>Friday 27 November 2026</b><br>What the world is talking about, 16–27 November</p>
+  </div>
+  <nav class="wrap site" aria-label="Site"><a href="index.html" aria-current="page">Today</a><a href="archive.html">Archive</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></nav>
+</header>
+
+<main>
+<section class="band" style="padding-top:0">
+  <div class="wrap front">
+    <article class="lead">
+      <div class="fig" role="img" aria-label="Illustration of the Shenzhou-24 capsule approaching the Tiangong space station above Earth">
+        <svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070d16"/><stop offset="1" stop-color="#10324a"/></linearGradient>
+            <radialGradient id="earth" cx=".55" cy=".2" r=".9"><stop offset="0" stop-color="#2aa3ad"/><stop offset=".55" stop-color="#0d6a78"/><stop offset="1" stop-color="#06303c"/></radialGradient>
+            <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fe3ff" stop-opacity=".7"/><stop offset="1" stop-color="#8fe3ff" stop-opacity="0"/></linearGradient>
+            <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a5f9c"/><stop offset="1" stop-color="#1b2f57"/></linearGradient>
+            <linearGradient id="trail" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffd2c4" stop-opacity="0"/><stop offset="1" stop-color="#ffd2c4" stop-opacity=".9"/></linearGradient>
+          </defs>
+          <rect width="800" height="400" fill="url(#sky)"/>
+          <g id="stars"></g>
+          <ellipse cx="400" cy="300" rx="560" ry="60" fill="none" stroke="#ffffff" stroke-opacity=".18" stroke-dasharray="3 9" transform="rotate(-8 400 300)"/>
+          <circle cx="330" cy="1180" r="900" fill="url(#glow)" opacity=".55"/>
+          <circle cx="330" cy="1190" r="880" fill="url(#earth)"/>
+          <path d="M-40 360 C 120 330 260 322 420 330 S 700 350 840 372 L840 400 L-40 400Z" fill="#e8f6f2" opacity=".14"/>
+          <path d="M60 372 q60-14 120-6 q40 6 90-4 q50-8 70 4" fill="none" stroke="#f3fbf9" stroke-opacity=".35" stroke-width="6" stroke-linecap="round"/>
+          <g transform="translate(560 120)">
+            <rect x="-150" y="-6" width="300" height="5" fill="#c9d2dc"/>
+            <g fill="url(#panel)" stroke="#9fb3d6" stroke-width="1"><rect x="-150" y="-40" width="58" height="34"/><rect x="-150" y="0" width="58" height="34"/><rect x="92" y="-40" width="58" height="34"/><rect x="92" y="0" width="58" height="34"/></g>
+            <g stroke="#9fb3d6" stroke-opacity=".5"><path d="M-130 -40v74M-111 -40v74M112 -40v74M131 -40v74"/></g>
+            <rect x="-60" y="-18" width="120" height="30" rx="14" fill="#e8ecf0"/>
+            <rect x="-60" y="-3" width="120" height="15" rx="7" fill="#b7c1cc"/>
+            <rect x="-14" y="-52" width="28" height="44" rx="10" fill="#e8ecf0"/>
+            <rect x="-14" y="-30" width="14" height="22" rx="6" fill="#b7c1cc"/>
+            <rect x="-14" y="8" width="28" height="40" rx="10" fill="#dfe5ea"/>
+            <circle cx="60" cy="-3" r="10" fill="#cfd8e0"/>
+          </g>
+          <g id="cap" transform="translate(410 160) rotate(-8)">
+            <rect x="-150" y="-2" width="140" height="4" fill="url(#trail)"/>
+            <rect x="-34" y="-12" width="16" height="24" fill="#3a5f9c"/><rect x="-60" y="-12" width="26" height="24" fill="url(#panel)"/>
+            <path d="M-18 -11 h22 l14 6 v10 l-14 6 h-22z" fill="#e8ecf0"/>
+            <path d="M-18 1 h36 v4 l-14 6 h-22z" fill="#aab6c2"/>
+            <circle cx="22" cy="0" r="3" fill="#ffd2c4"/>
+          </g>
+        </svg>
+      </div>
+      <p class="kicker">Space · 25 November</p>
+      <h1>Pakistan’s first astronaut reaches orbit on China’s Shenzhou-24</h1>
+      <p class="dek">Muhammad Zeeshan Ali, a 40-year-old Pakistan Air Force pilot, lifted off from Jiuquan with two Chinese crewmates and docked with the Tiangong station 3 hours 38 minutes later. He is the first foreign astronaut to visit China’s station and will run Pakistani experiments during a short stay.</p>
+      <p class="src">Source: <a href="https://www.dawn.com/news/2046753/chinas-shenzhou-24-docks-with-space-station-carrying-pakistans-first-astronaut-in-orbit">Dawn</a> · <a href="https://www.flightglobal.com/space/2026/11/chinas-shenzhou-24-docks-with-tiangong-after-launching-with-first-international-crew/">FlightGlobal</a></p>
+    </article>
+
+    <aside class="side" aria-labelledby="hotH">
+      <h2 id="hotH">Trending now</h2>
+      <ul class="hot" id="hot"></ul>
+      <p class="note">A snapshot from published reports, not a live feed. Tap a headline to jump to its brief.</p>
+    </aside>
+  </div>
+</section>
+
+<div class="bar" id="bar">
+  <div class="wrap">
+    <div class="chips" id="chips" role="group" aria-label="Filter stories by topic"></div>
+    <label class="find"><span class="src">Search</span><input id="q" type="search" placeholder="e.g. AI, cricket, Iran"></label>
+  </div>
+</div>
+
+<section class="band" id="stories" aria-label="Story briefs">
+  <div class="wrap">
+    <p class="count" id="count" role="status"></p>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap duo">
+    <div>
+      <p class="kicker">Social video · 18 November</p>
+      <h2>GTA VI owned the feeds in its launch week</h2>
+      <p class="src" style="margin:0">Most-watched topics on TikTok and Instagram, peak views an hour, across Virlo’s tracked regions.</p>
+      <div class="rows" id="rows"></div>
+      <p class="src">Source: <a href="https://virlo.ai/trending/2026-11-18">Virlo topic trends, 18 Nov 2026</a></p>
+    </div>
+    <div>
+      <p class="kicker">Numbers of the week</p>
+      <h2>The figures behind the headlines</h2>
+      <div class="figs" id="figs"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap" style="border-top:3px solid var(--ink);padding-top:20px">
+    <h2>Coming up</h2>
+    <ul class="cal" id="cal"></ul>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <nav aria-label="Footer"><a href="index.html">Today</a><a href="archive.html">Archive</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy policy</a></nav>
+    <p><b style="color:var(--ink)">Worldpulse</b> is a daily snapshot of what people around the world are reading, watching and searching. Every brief links to its source; follow the links for the full reporting.</p>
+    <p>Edition of 27 November 2026. Briefs are researched and drafted with the help of Claude, an AI made by Anthropic, and published every morning, Pakistan time. Anthropic itself appears in one business story. Figures marked as forecasts or estimates are not final.</p>
+  </div>
+</footer>
+
+<script>
+{
+const CATS=[['all','All'],['world','World'],['biz','Business'],['tech','Tech & AI'],['sci','Science & space'],['sport','Sports'],['ent','Film & culture'],['game','Gaming']];
+const NAME=Object.fromEntries(CATS);
+const S=[
+{c:'tech',d:'23 Nov',h:1,t:'Jensen Huang is back in charge at Nvidia',b:'Eleven days after resigning amid a personal-conduct scandal, Nvidia’s board reinstated its co-founder as CEO and director. Colette Kress returns to her CFO role and Harvey Jones stays on as chair.',s:'Nvidia filing (SEC)',u:'https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000090/nov23pressrelease.htm'},
+{c:'game',d:'19 Nov',h:1,t:'GTA VI finally launches after a 13-year wait',b:'Rockstar’s sequel arrived on PS5 and Xbox. Sensor Tower estimated about 19 million copies and $1.84 billion in sales by launch morning, and later reports put first-day revenue near $3.8 billion.',s:'Esports.gg',u:'https://esports.gg/news/grand-theft-auto-6/how-much-money-has-gta-6-made-so-far-revenue-hits-1-84-billion-on-release-day/'},
+{c:'biz',d:'19 Nov',h:1,t:'Anthropic’s IPO becomes the largest on record',b:'The Claude maker priced at $83 a share, above its range, and opened at $111.50 on Nasdaq under the ticker ANT. The $81.3 billion offering beat SpaceX’s June listing.',s:'Fox Business',u:'https://www.foxbusiness.com/markets/anthropic-begins-trading-nasdaq-record-breaking-ipo.amp'},
+{c:'biz',d:'27 Nov',h:1,t:'Black Friday is today, and Cyber Monday is next',b:'Adobe forecast $12.9 billion in US online Black Friday spending, up 9.2%, and $15.1 billion on Cyber Monday (30 November). Bain expects US retail sales over the five days to top $85 billion.',s:'ShippyPro, citing Adobe and Bain',u:'https://www.shippypro.com/blog/en/black-friday-forecast?hs_amp=true'},
+{c:'sci',d:'26 Nov',h:1,t:'Earth runs at a record 2.24°C above preindustrial',b:'Global temperatures stayed at least 2°C above preindustrial levels for six days in a row, peaking at a record 2.24°C.',s:'Long Story Short daily digest',u:'https://sheets.works/news/2026-11-26/'},
+{c:'world',d:'25 Nov',t:'Mines, drones and oil slicks in the Gulf',b:'Iran’s Revolutionary Guard said two tankers struck mines and caught fire in the Strait of Hormuz, and Yemen’s Houthis claimed an attack on Saudi Arabia’s Ras Tanura refinery. Greenpeace counted more than 600 possible oil slicks from the fighting.',s:'Just Security',u:'https://www.justsecurity.org/165910/early-edition-november-25-2026/'},
+{c:'world',d:'25 Nov',t:'Leaked records put Russian war dead above 490,000',b:'A BBC analysis of hacked Russian state statistics counted at least 490,334 soldiers killed in Ukraine. The Kremlin declined to comment; Ukraine separately said it damaged five Russian military aircraft far east of Moscow.',s:'Long Story Short daily digest',u:'https://sheets.works/news/2026-11-25/'},
+{c:'world',d:'25 Nov',t:'UN warns over Gaza and Yemen',b:'The UN human rights office warned that new Israeli attacks in Gaza and the occupied West Bank point to further grave crimes, while UN aid chief Tom Fletcher arrived in Yemen calling for access to communities cut off by war.',s:'UN News',u:'https://news.un.org/en/audio/2026/11/1168880'},
+{c:'world',d:'26 Nov',t:'Fuel tanker fire kills at least 31 in Cairo',b:'A tanker overturned and burst into flames on the city’s Ring Road, one of the deadliest road disasters in Egypt this year.',s:'Long Story Short daily digest',u:'https://sheets.works/news/2026-11-26/'},
+{c:'biz',d:'26 Nov',t:'New US tariffs proposed as inflation climbs',b:'The administration proposed fresh tariffs on 14 trading partners including China and the EU, as US consumer prices rose 3.8% in October from a year earlier.',s:'Long Story Short daily digest',u:'https://sheets.works/news/2026-11-26/'},
+{c:'biz',d:'25 Nov',t:'AI doubts hit Asian markets',b:'Stocks in Japan, South Korea and Taiwan sold off sharply on worries about the AI boom, while the Dow closed above 50,000 as investors rotated from AI names into retailers.',s:'NewsCura timeline',u:'https://newscura.com/global/timeline/2026-11-25'},
+{c:'biz',d:'25 Nov',t:'Sanofi agrees $41 billion deal for Insmed',b:'The French drugmaker’s all-cash offer is the biggest pharma acquisition since 2023.',s:'Long Story Short daily digest',u:'https://sheets.works/news/2026-11-25/'},
+{c:'tech',d:'25 Nov',t:'Microsoft declares a “Code Red” after a 24-hour outage',b:'Outlook and Teams went down for a full day for many users and businesses, prompting an internal emergency response.',s:'Long Story Short daily digest',u:'https://sheets.works/news/2026-11-25/'},
+{c:'tech',d:'26 Nov',t:'WhatsApp brings scheduled messages to everyone',b:'The feature rolls out worldwide over the coming weeks, letting users write now and send later.',s:'Long Story Short daily digest',u:'https://sheets.works/news/2026-11-26/'},
+{c:'tech',d:'26 Nov',t:'The pushback on AI content grows',b:'Tidal will remove every fully AI-made song from 9 December, and New York banned toys with built-in AI chatbots for five years.',s:'Long Story Short daily digest',u:'https://sheets.works/news/2026-11-26/'},
+{c:'sci',d:'26 Nov',t:'First close look at the crater DART left behind',b:'ESA’s Hera probe sent back close-up images of the scar NASA’s DART impact carved on the asteroid Dimorphos, which is now tumbling and shedding boulders.',s:'Long Story Short daily digest',u:'https://sheets.works/news/2026-11-26/'},
+{c:'sci',d:'25 Nov',t:'SpaceX cleared for up to a million satellites',b:'US regulators approved a plan for an orbital network meant to host data centres in space.',s:'Long Story Short daily digest',u:'https://sheets.works/news/2026-11-26/'},
+{c:'sci',d:'25 Nov',t:'Lab-bred mosquitoes cut dengue by 68%',b:'Releasing Wolbachia-carrying mosquitoes cut dengue infections among schoolchildren by 68.5% in a Brazil trial.',s:'Long Story Short daily digest',u:'https://sheets.works/news/2026-11-25/'},
+{c:'sport',d:'25 Nov',h:1,t:'A 15-year-old hits 204 off 53 balls',b:'India’s Vaibhav Sooryavanshi smashed a record 28 sixes in one of the fastest double centuries ever seen.',s:'Long Story Short daily digest',u:'https://sheets.works/news/2026-11-25/'},
+{c:'sport',d:'Nov',t:'Antonelli is F1’s youngest world champion',b:'Kimi Antonelli sealed the drivers’ title in Mexico City and Mercedes took the constructors’ crown a week later in São Paulo. The season wraps up in Qatar and Abu Dhabi.',s:'Formula One History',u:'https://www.formulaonehistory.com/2026-las-vegas-grand-prix/'},
+{c:'sport',d:'26 Nov',t:'Roma end PSG’s perfect Champions League run',b:'A late penalty earned Roma a 2-2 draw in Paris, the holders’ first dropped points of the campaign.',s:'Long Story Short daily digest',u:'https://sheets.works/news/2026-11-26/'},
+{c:'sport',d:'25 Nov',t:'Sinner has knee surgery; Senegal get their title back',b:'Jannik Sinner had minor knee surgery seven weeks before the Australian Open, and the Court of Arbitration for Sport restored Senegal’s 2025 Africa Cup of Nations title.',s:'Long Story Short daily digest',u:'https://sheets.works/news/2026-11-25/'},
+{c:'ent',d:'16 Nov',h:1,t:'Robert Pattinson is the new James Bond',b:'Amazon MGM confirmed him as the seventh 007, in a film directed by Denis Villeneuve from a script by Steven Knight. No title or release date yet.',s:'About Amazon',u:'https://www.aboutamazon.com/news/entertainment/james-bond-robert-pattinson-cast-amazon-mgm-film'},
+{c:'ent',d:'26 Nov',t:'The Hunger Games prequel rules Thanksgiving',b:'Sunrise on the Reaping, in cinemas since 20 November, could take more than $85 million over the US holiday.',s:'Long Story Short daily digest',u:'https://sheets.works/news/2026-11-26/'},
+{c:'ent',d:'25 Nov',t:'A home win at Miss Universe',b:'Puerto Rico’s Jennifer Barreto took the crown in San Juan, and Paralympian Ezra Frech won Dancing with the Stars.',s:'Long Story Short daily digest',u:'https://sheets.works/news/2026-11-25/'},
+{c:'game',d:'17 Nov',t:'GTA VI leads The Game Awards with eight nominations',b:'It faces 007 First Light, Control Resonant, Phantom Blade Zero, Resident Evil Requiem and The Legend of Zelda: Ocarina of Time for Game of the Year on 10 December.',s:'Inven Global',u:'https://www.invenglobal.com/articles/28731/gta-vi-007-first-light-and-ocarina-of-time-lead-the-game-awards-2026-game-of-the-year-nominees'}
+];
+const BARS=[['GTA 6 launch fever and live streams',462],['Robert Pattinson as Bond',271],['North Korea border imagery',189],['Hunger Games premiere memes',158],['GTA 6 release and spoiler dodging',149],['IShowSpeed meets Obama',108],['Melbourne Cup horse drama',52],['GTA VI NPC detail memes',41]];
+const FIGS=[['$81.3B','Anthropic IPO, the largest on record'],['2.24°C','record warmth above preindustrial'],['3h 38m','Shenzhou-24 launch to docking'],['28','sixes in a 53-ball double century'],['$1.84B','GTA VI sales by launch morning (estimate)'],['$12.9B','US online Black Friday (forecast)']];
+const CAL=[['30 Nov','Cyber Monday, forecast as the biggest US online sales day'],['1 Dec','Estonia closes road crossings on its Russian border'],['9 Dec','Tidal starts removing fully AI-made songs'],['10 Dec','The Game Awards in Los Angeles'],['16 Dec','Sheikh Hasina says she will return to Bangladesh']];
+
+const $=s=>document.querySelector(s);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let cat='all',q='';
+
+$('#hot').innerHTML=S.map((x,i)=>x.h?`<li><button type="button" data-go="${i}"><b>${esc(x.t)}</b><span>${esc(NAME[x.c])} · ${esc(x.d)}</span></button></li>`:'').join('');
+$('#chips').innerHTML=CATS.map(([id,l])=>`<button type="button" data-c="${id}">${esc(l)}</button>`).join('');
+const mx=Math.max(...BARS.map(b=>b[1]));
+$('#rows').innerHTML=BARS.map(([l,v],i)=>`<div class="r${i===0?' top':''}"><span class="lab">${esc(l)}</span><div class="trk"><div class="fill" style="width:${(v/mx*100).toFixed(1)}%"></div></div><span class="v">${v}K</span></div>`).join('');
+$('#figs').innerHTML=FIGS.map(([n,l])=>`<div class="fg"><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join('');
+$('#cal').innerHTML=CAL.map(([d,l])=>`<li><time>${esc(d)}</time><span>${esc(l)}</span></li>`).join('');
+
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+$('#stars').innerHTML=[...Array(90)].map(()=>`<circle cx="${(rnd()*800).toFixed(0)}" cy="${(rnd()*260).toFixed(0)}" r="${(rnd()*1.3+.3).toFixed(2)}" fill="#fff" opacity="${(rnd()*.6+.25).toFixed(2)}"/>`).join('');
+
+const render=()=>{
+  const words=q.trim().toLowerCase();
+  const list=S.map((x,i)=>({...x,i})).filter(x=>(cat==='all'||x.c===cat)&&(!words||(x.t+' '+x.b+' '+NAME[x.c]).toLowerCase().includes(words)));
+  $('#grid').innerHTML=list.length?list.map(x=>`<article class="card" id="s${x.i}"><p class="tag t-${x.c}">${esc(NAME[x.c])} <time>· ${esc(x.d)}</time></p><h3>${esc(x.t)}</h3><p>${esc(x.b)}</p><p class="src">Source: <a href="${esc(x.u)}">${esc(x.s)}</a></p></article>`).join(''):`<p class="empty">No stories match “${esc(q)}”. Try another word or pick All.</p>`;
+  $('#count').textContent=`Showing ${list.length} of ${S.length} briefs${cat!=='all'?' in '+NAME[cat]:''}${words?` matching “${q.trim()}”`:''}`;
+  for(const b of document.querySelectorAll('#chips button'))b.setAttribute('aria-pressed',b.dataset.c===cat);
+};
+const setCat=c=>{cat=NAME[c]?c:'all';render()};
+const fromHash=()=>{const h=location.hash.slice(1);if(NAME[h])setCat(h)};
+
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;setCat(b.dataset.c);try{history.replaceState(null,'',b.dataset.c==='all'?location.pathname+location.search:'#'+b.dataset.c)}catch(err){}});
+$('#q').addEventListener('input',e=>{q=e.target.value;render()});
+$('#hot').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;cat='all';q='';$('#q').value='';render();const el=document.getElementById('s'+b.dataset.go);if(el){el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}});
+window.addEventListener('hashchange',fromHash);
+render();fromHash();
+}
+</script>
+</body>
+</html>
