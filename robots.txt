@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://afan818i.github.io/afankhan/sitemap.xml

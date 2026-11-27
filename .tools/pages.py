@@ -122,3 +122,10 @@ page("archive.html", "Archive", "Every past Worldpulse edition, newest first.", 
 <p class="lede">Every past edition of Worldpulse, newest first.</p>
 <ul class="list">{items}</ul>
 </article>""")
+
+BASE = "https://afan818i.github.io/afankhan/"
+urls = ["", "archive.html", "about.html", "contact.html", "privacy.html"] + [f"editions/{f.name}" for f in sorted((root/"editions").glob("*.html"), reverse=True)]
+today = datetime.date.today().isoformat()
+sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{BASE}{u}</loc>{'<lastmod>'+today+'</lastmod>' if u in ('', 'archive.html') else ''}</url>\n" for u in urls) + "</urlset>\n"
+(root/"sitemap.xml").write_text(sm)
+(root/"robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n")
